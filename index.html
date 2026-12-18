@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Match</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f4f2;
+    color: #333;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: #e8d8d2;
+}
+
+header h1 {
+    color: #744f46;
+}
+
+.screen {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+h2 {
+    color: #744f46;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #777;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #a8796d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #80594f;
+}
+
+.gift {
+    background: #f3e9e5;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎁 Gift Match</h1>
+    <p>Find the Perfect Gift for Everyone</p>
+</header>
+
+<div class="container">
+
+<!-- Welcome Screen -->
+<section class="screen" id="welcome">
+    <h2>Welcome to Gift Match!</h2>
+    <p>We help you find the perfect gift for your loved ones.</p>
+    <button onclick="showScreen('login')">Get Started</button>
+</section>
+
+<!-- Login Screen -->
+<section class="screen hidden" id="login">
+    <h2>Login</h2>
+    <input type="email" placeholder="Email Address">
+    <input type="password" placeholder="Password">
+    <button onclick="showScreen('details')">Login</button>
+    <p>Don't have an account? Sign Up</p>
+</section>
+
+<!-- Recipient Details -->
+<section class="screen hidden" id="details">
+    <h2>Recipient Details</h2>
+
+    <input type="text" placeholder="Recipient Name">
+
+    <select>
+        <option>Select Relationship</option>
+        <option>Friend</option>
+        <option>Family</option>
+        <option>Partner</option>
+        <option>Colleague</option>
+    </select>
+
+    <select>
+        <option>Select Interests</option>
+        <option>Fashion</option>
+        <option>Technology</option>
+        <option>Sports</option>
+        <option>Books</option>
+        <option>Art</option>
+    </select>
+
+    <button onclick="showScreen('occasion')">Next</button>
+</section>
+
+<!-- Occasion Screen -->
+<section class="screen hidden" id="occasion">
+    <h2>Select Occasion</h2>
+
+    <select>
+        <option>Choose Occasion</option>
+        <option>Birthday</option>
+        <option>Wedding</option>
+        <option>Graduation</option>
+        <option>Anniversary</option>
+        <option>Other</option>
+    </select>
+
+    <button onclick="showScreen('budget')">Next</button>
+</section>
+
+<!-- Budget Screen -->
+<section class="screen hidden" id="budget">
+    <h2>Choose Your Budget</h2>
+
+    <select>
+        <option>Select Budget</option>
+        <option>100 - 300 EGP</option>
+        <option>300 - 500 EGP</option>
+        <option>500 - 1000 EGP</option>
+        <option>1000+ EGP</option>
+    </select>
+
+    <button onclick="showScreen('suggestions')">
+        Find My Gift
+    </button>
+</section>
+
+<!-- Gift Suggestions -->
+<section class="screen hidden" id="suggestions">
+    <h2>Gift Suggestions 🎁</h2>
+
+    <div class="gift">
+        <h3>Personalized Gifts</h3>
+        <p>Special gifts made just for them.</p>
+    </div>
+
+    <div class="gift">
+        <h3>Accessories</h3>
+        <p>Beautiful accessories for every style.</p>
+    </div>
+
+    <div class="gift">
+        <h3>Books</h3>
+        <p>A perfect gift for book lovers.</p>
+    </div>
+
+    <button onclick="showScreen('welcome')">
+        Back to Home
+    </button>
+</section>
+
+</div>
+
+<script>
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.add('hidden');
+    });
+
+    document.getElementById(screenId).classList.remove('hidden');
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
